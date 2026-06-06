@@ -9,6 +9,7 @@ dependencies = [
     "uvicorn",
     "llmlingua",
     "torch",
+    "httpx",
     "pydantic-settings",
 ]
 

@@ -11,6 +11,12 @@ class Settings(BaseSettings):
     device_map: str = "cpu"
     host: str = "0.0.0.0"
     port: int = Field(default=8080, ge=1, le=65535)
+    upstream_base_url: str = "http://127.0.0.1:20128/v1"
+    upstream_api_key: str = ""
+    default_model: str = "9router/cx/gpt-5.5"
+    compression_rate: float = Field(default=0.5, gt=0, le=1)
+    max_compress_chars: int = Field(default=12000, ge=0)
+    request_timeout: float = Field(default=300, gt=0)
 
 
 settings = Settings()

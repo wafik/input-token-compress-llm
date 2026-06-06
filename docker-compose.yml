@@ -1,0 +1,18 @@
+services:
+  llmlingua-gateway:
+    build:
+      context: .
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+        PYTORCH_CPU_INDEX_URL: ${PYTORCH_CPU_INDEX_URL:-https://download.pytorch.org/whl/cpu}
+    image: llmlingua-token-saver-gateway:latest
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+    volumes:
+      - llmlingua-hf-cache:/cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  llmlingua-hf-cache:

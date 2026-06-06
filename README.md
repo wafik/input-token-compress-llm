@@ -118,6 +118,12 @@ Build image:
 make docker-build
 ```
 
+Atau dengan Docker Compose:
+
+```bash
+docker compose up -d --build
+```
+
 Jika download dari PyPI lambat saat build, gunakan mirror:
 
 ```bash
@@ -135,6 +141,7 @@ make docker-run
 ```
 
 `make docker-run` memakai Docker named volume `llmlingua-hf-cache` untuk cache Hugging Face, jadi model tidak diunduh ulang setiap container restart.
+Compose juga memakai volume yang sama untuk cache Hugging Face.
 
 Atau tanpa Makefile:
 
@@ -165,7 +172,15 @@ LLMLINGUA_USE_LLMLINGUA2=true
 LLMLINGUA_DEVICE_MAP=cpu
 LLMLINGUA_HOST=0.0.0.0
 LLMLINGUA_PORT=8080
+LLMLINGUA_UPSTREAM_BASE_URL=http://host.docker.internal:20128/v1
+LLMLINGUA_UPSTREAM_API_KEY=sk-...
+LLMLINGUA_DEFAULT_MODEL=9router/cx/gpt-5.5
+LLMLINGUA_COMPRESSION_RATE=0.5
+LLMLINGUA_MAX_COMPRESS_CHARS=12000
+LLMLINGUA_REQUEST_TIMEOUT=300
 ```
+
+Untuk Docker Desktop, gunakan `host.docker.internal` jika upstream 9router berjalan di host Windows. Untuk mode lokal tanpa Docker, gunakan `http://127.0.0.1:20128/v1`.
 
 Jika server memiliki GPU, gunakan:
 
@@ -223,6 +238,24 @@ curl -X POST http://localhost:8080/v1/compress \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Tulis ulang instruksi panjang ini menjadi lebih ringkas tanpa menghilangkan konteks penting.","target_rate":0.5}'
 ```
+
+### Chat Completions Gateway
+
+Endpoint ini kompatibel dengan format OpenAI chat completions. Gateway akan mengompresi teks pada `messages`, lalu meneruskan request ke upstream 9router. Jika request memakai `"stream": true`, gateway akan meneruskan response SSE streaming dari upstream secara langsung agar kompatibel dengan opencode/AI SDK.
+
+```http
+POST /v1/chat/completions
+```
+
+Contoh:
+
+```bash
+curl -X POST http://localhost:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model":"9router/cx/gpt-5.5","stream":true,"messages":[{"role":"user","content":"Tulis ulang instruksi panjang ini menjadi lebih ringkas tanpa menghilangkan konteks penting."}]}'
+```
+
+Jika model dikirim dengan prefix provider seperti `9router/cx/gpt-5.5`, gateway akan meneruskannya ke upstream sebagai `cx/gpt-5.5`.
 
 ## Validasi
 
