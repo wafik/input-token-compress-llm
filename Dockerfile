@@ -18,8 +18,10 @@ RUN uv venv \
     && uv pip install --index-url "$PIP_INDEX_URL" filelock fsspec jinja2 networkx setuptools sympy typing-extensions \
     && uv pip install --index-url "$PYTORCH_CPU_INDEX_URL" --no-deps torch \
     && uv pip install --index-url "$PIP_INDEX_URL" -r requirements-prod.txt \
+    && rm -rf .venv/lib/python3.12/site-packages/torch/include \
     && find .venv -type d \( -name "__pycache__" -o -name "tests" -o -name "test" \) -exec rm -rf {} + \
     && find .venv -type f \( -name "*.pyc" -o -name "*.pyo" \) -delete \
+    && find .venv -type f \( -name "*.a" -o -name "*.h" -o -name "*.hpp" -o -name "*.cuh" \) -delete \
     && rm -rf /root/.cache /tmp/*
 
 
