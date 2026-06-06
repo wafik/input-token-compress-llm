@@ -1,0 +1,25 @@
+[project]
+name = "llmlingua-token-saver-gateway"
+version = "0.1.0"
+description = "FastAPI gateway for compressing prompts with LLMLingua-2."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "llmlingua",
+    "torch",
+    "pydantic-settings",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

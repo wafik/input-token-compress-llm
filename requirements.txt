@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+llmlingua
+torch
+pydantic-settings
+ruff
